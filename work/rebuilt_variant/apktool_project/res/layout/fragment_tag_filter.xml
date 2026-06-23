@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:padding="10.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/tagfilter_view" />
+    <CheckBox android:id="@id/CB_Save" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/save" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <Button android:id="@id/Bt_SetFilter" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/filter" android:layout_weight="1.0" />
+        <Button android:id="@id/Bt_Clear" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/clear_filter" android:layout_weight="1.0" />
+    </LinearLayout>
+</LinearLayout>

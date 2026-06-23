@@ -1,0 +1,287 @@
+.class Lslr/rfidlib/SLRLib$3;
+.super Ljava/lang/Object;
+.source "SLRLib.java"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lslr/rfidlib/SLRLib;->startInventoryTag()Z
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic this$0:Lslr/rfidlib/SLRLib;
+
+.field final synthetic val$uants:[I
+
+
+# direct methods
+.method constructor <init>(Lslr/rfidlib/SLRLib;[I)V
+    .locals 0
+
+    .line 728
+    iput-object p1, p0, Lslr/rfidlib/SLRLib$3;->this$0:Lslr/rfidlib/SLRLib;
+
+    iput-object p2, p0, Lslr/rfidlib/SLRLib$3;->val$uants:[I
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .locals 9
+
+    .line 731
+    :goto_0
+    iget-object v0, p0, Lslr/rfidlib/SLRLib$3;->this$0:Lslr/rfidlib/SLRLib;
+
+    invoke-static {v0}, Lslr/rfidlib/SLRLib;->access$200(Lslr/rfidlib/SLRLib;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_5
+
+    const/4 v0, 0x1
+
+    new-array v1, v0, [I
+
+    const/4 v2, 0x0
+
+    aput v2, v1, v2
+
+    .line 733
+    iget-object v3, p0, Lslr/rfidlib/SLRLib$3;->this$0:Lslr/rfidlib/SLRLib;
+
+    invoke-static {v3}, Lslr/rfidlib/SLRLib;->access$300(Lslr/rfidlib/SLRLib;)Lcom/uhf/api/cls/Reader;
+
+    move-result-object v3
+
+    iget-object v4, p0, Lslr/rfidlib/SLRLib$3;->val$uants:[I
+
+    array-length v5, v4
+
+    const/16 v6, 0xc8
+
+    invoke-virtual {v3, v4, v5, v6, v1}, Lcom/uhf/api/cls/Reader;->TagInventory_Raw([IIS[I)Lcom/uhf/api/cls/Reader$READER_ERR;
+
+    .line 734
+    iget-object v3, p0, Lslr/rfidlib/SLRLib$3;->this$0:Lslr/rfidlib/SLRLib;
+
+    invoke-static {v3}, Lslr/rfidlib/SLRLib;->access$400(Lslr/rfidlib/SLRLib;)Ljava/util/concurrent/locks/Lock;
+
+    move-result-object v3
+
+    invoke-interface {v3}, Ljava/util/concurrent/locks/Lock;->lock()V
+
+    .line 735
+    aget v3, v1, v2
+
+    if-lez v3, :cond_4
+
+    move v3, v2
+
+    .line 737
+    :goto_1
+    aget v4, v1, v2
+
+    if-ge v3, v4, :cond_4
+
+    .line 738
+    new-instance v4, Lcom/uhf/api/cls/Reader$TAGINFO;
+
+    iget-object v5, p0, Lslr/rfidlib/SLRLib$3;->this$0:Lslr/rfidlib/SLRLib;
+
+    invoke-static {v5}, Lslr/rfidlib/SLRLib;->access$300(Lslr/rfidlib/SLRLib;)Lcom/uhf/api/cls/Reader;
+
+    move-result-object v5
+
+    invoke-static {v5}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-direct {v4, v5}, Lcom/uhf/api/cls/Reader$TAGINFO;-><init>(Lcom/uhf/api/cls/Reader;)V
+
+    .line 739
+    iget-object v5, p0, Lslr/rfidlib/SLRLib$3;->this$0:Lslr/rfidlib/SLRLib;
+
+    invoke-static {v5}, Lslr/rfidlib/SLRLib;->access$300(Lslr/rfidlib/SLRLib;)Lcom/uhf/api/cls/Reader;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v4}, Lcom/uhf/api/cls/Reader;->GetNextTag(Lcom/uhf/api/cls/Reader$TAGINFO;)Lcom/uhf/api/cls/Reader$READER_ERR;
+
+    move-result-object v5
+
+    .line 740
+    sget-object v6, Lcom/uhf/api/cls/Reader$READER_ERR;->MT_OK_ERR:Lcom/uhf/api/cls/Reader$READER_ERR;
+
+    if-ne v5, v6, :cond_3
+
+    const/4 v5, 0x3
+
+    new-array v5, v5, [Ljava/lang/String;
+
+    .line 742
+    iget-object v6, v4, Lcom/uhf/api/cls/Reader$TAGINFO;->EpcId:[B
+
+    invoke-static {v6}, Lcom/uhf/api/cls/Reader;->bytes_Hexstr([B)Ljava/lang/String;
+
+    move-result-object v6
+
+    aput-object v6, v5, v0
+
+    .line 743
+    iget-object v6, v4, Lcom/uhf/api/cls/Reader$TAGINFO;->EmbededData:[B
+
+    invoke-static {v6}, Lcom/uhf/api/cls/Reader;->bytes_Hexstr([B)Ljava/lang/String;
+
+    move-result-object v6
+
+    aput-object v6, v5, v2
+
+    .line 744
+    iget v4, v4, Lcom/uhf/api/cls/Reader$TAGINFO;->RSSI:I
+
+    .line 745
+    aget-object v6, v5, v2
+
+    invoke-virtual {v6}, Ljava/lang/String;->length()I
+
+    move-result v6
+
+    const/16 v7, 0x100
+
+    if-ne v6, v7, :cond_0
+
+    .line 746
+    aget-object v6, v5, v2
+
+    const/16 v7, 0x18
+
+    invoke-virtual {v6, v2, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v6
+
+    aput-object v6, v5, v2
+
+    .line 748
+    :cond_0
+    invoke-static {v4}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v4
+
+    const/4 v6, 0x2
+
+    aput-object v4, v5, v6
+
+    .line 749
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    aget-object v7, v5, v2
+
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v7, ","
+
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    aget-object v8, v5, v0
+
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    aget-object v6, v5, v6
+
+    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 750
+    iget-object v6, p0, Lslr/rfidlib/SLRLib$3;->this$0:Lslr/rfidlib/SLRLib;
+
+    invoke-static {v6}, Lslr/rfidlib/SLRLib;->access$600(Lslr/rfidlib/SLRLib;)I
+
+    move-result v6
+
+    if-eqz v6, :cond_1
+
+    .line 751
+    aget-object v5, v5, v2
+
+    invoke-static {v5}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_2
+
+    .line 752
+    iget-object v5, p0, Lslr/rfidlib/SLRLib$3;->this$0:Lslr/rfidlib/SLRLib;
+
+    invoke-static {v5}, Lslr/rfidlib/SLRLib;->access$500(Lslr/rfidlib/SLRLib;)Ljava/util/ArrayList;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_2
+
+    .line 755
+    :cond_1
+    iget-object v5, p0, Lslr/rfidlib/SLRLib$3;->this$0:Lslr/rfidlib/SLRLib;
+
+    invoke-static {v5}, Lslr/rfidlib/SLRLib;->access$500(Lslr/rfidlib/SLRLib;)Ljava/util/ArrayList;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    :cond_2
+    :goto_2
+    add-int/lit8 v3, v3, 0x1
+
+    goto/16 :goto_1
+
+    :cond_3
+    const-string v0, "UHFSDK"
+
+    const-string v1, "run:  GetNextTag error"
+
+    .line 757
+    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 762
+    :cond_4
+    iget-object v0, p0, Lslr/rfidlib/SLRLib$3;->this$0:Lslr/rfidlib/SLRLib;
+
+    invoke-static {v0}, Lslr/rfidlib/SLRLib;->access$400(Lslr/rfidlib/SLRLib;)Ljava/util/concurrent/locks/Lock;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+
+    const-wide/16 v0, 0x12c
+
+    .line 763
+    invoke-static {v0, v1}, Landroid/os/SystemClock;->sleep(J)V
+
+    goto/16 :goto_0
+
+    :cond_5
+    return-void
+.end method

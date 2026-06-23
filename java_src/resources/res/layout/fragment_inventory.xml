@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <include layout="@layout/vertical_line"/>
+        <TextView
+            android:textStyle="bold"
+            android:id="@+id/tagNumbers_all"
+            android:text="@string/tag_number"
+            android:layout_weight="0.3"
+            style="@style/TextViewStyle"/>
+        <include layout="@layout/vertical_line"/>
+        <TextView
+            android:textStyle="bold"
+            android:id="@+id/readNumbers_all"
+            android:text="@string/read_number"
+            android:layout_weight="0.4"
+            style="@style/TextViewStyle"/>
+        <include layout="@layout/vertical_line"/>
+        <TextView
+            android:textStyle="bold"
+            android:id="@+id/useTimes_all"
+            android:text="@string/user_time"
+            android:layout_weight="0.3"
+            style="@style/TextViewStyle"/>
+        <include layout="@layout/vertical_line"/>
+    </LinearLayout>
+    <include layout="@layout/horizontal_line"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <include layout="@layout/vertical_line"/>
+        <TextView
+            android:textStyle="bold"
+            android:text="@string/sn_code"
+            android:layout_weight="0.05"
+            style="@style/TextViewStyle"/>
+        <include layout="@layout/vertical_line"/>
+        <TextView
+            android:textStyle="bold"
+            android:text="@string/type"
+            android:layout_weight="0.1"
+            style="@style/TextViewStyle"/>
+        <include layout="@layout/vertical_line"/>
+        <TextView
+            android:textStyle="bold"
+            android:text="@string/epc_code"
+            android:layout_weight="0.3"
+            style="@style/TextViewStyle"/>
+        <include layout="@layout/vertical_line"/>
+        <TextView
+            android:textStyle="bold"
+            android:text="@string/tid_code"
+            android:layout_weight="0.3"
+            style="@style/TextViewStyle"/>
+        <include layout="@layout/vertical_line"/>
+        <TextView
+            android:textStyle="bold"
+            android:text="@string/read_numbers"
+            android:layout_weight="0.15"
+            style="@style/TextViewStyle"/>
+        <include layout="@layout/vertical_line"/>
+    </LinearLayout>
+    <include layout="@layout/horizontal_line"/>
+    <ListView
+        android:id="@+id/tag_info_listview"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:transcriptMode="alwaysScroll"
+        android:divider="@color/colorPrimaryDark"
+        android:dividerHeight="1dp"
+        android:layout_weight="1"/>
+    <LinearLayout
+        android:padding="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <Button
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/colorPrimaryDark"
+            android:id="@+id/btn_inventory_all"
+            android:text="@string/read_rfid"
+            style="@style/TextViewStyle"/>
+        <Button
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/colorPrimaryDark"
+            android:id="@+id/btn_clear_all"
+            android:text="@string/clear_data"
+            style="@style/TextViewStyle"/>
+    </LinearLayout>
+</LinearLayout>

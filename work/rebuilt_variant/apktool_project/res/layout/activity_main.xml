@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:visibility="gone" android:layout_width="match_parent" android:layout_height="56.0dp">
+        <TextView android:textSize="22.0sp" android:textStyle="bold" android:textColor="@color/colorPrimaryDark" android:layout_gravity="center" android:id="@id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name_custom" />
+    </FrameLayout>
+    <include android:visibility="gone" layout="@layout/horizontal_line" />
+    <FrameLayout android:id="@id/showData" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    <include layout="@layout/horizontal_line" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include layout="@layout/vertical_line" />
+        <ImageView android:id="@id/toLeft" android:src="@drawable/main_click" android:onClick="onClick" android:contentDescription="@string/main_page" style="@style/ImgStyle" />
+        <include layout="@layout/vertical_line" />
+        <ImageView android:id="@id/toRight" android:src="@drawable/set_noclick" android:onClick="onClick" android:contentDescription="@string/settings_page" style="@style/ImgStyle" />
+        <include layout="@layout/vertical_line" />
+        <ImageView android:id="@id/searchTag" android:src="@drawable/search_noclcik" android:onClick="onClick" android:contentDescription="@string/search_tag" style="@style/ImgStyle" />
+        <include layout="@layout/vertical_line" />
+        <ImageView android:id="@id/inventoryTag" android:visibility="gone" android:src="@drawable/custom_noclick" android:onClick="onClick" android:contentDescription="@string/search_tag" style="@style/ImgStyle" />
+        <include layout="@layout/vertical_line" />
+    </LinearLayout>
+</LinearLayout>

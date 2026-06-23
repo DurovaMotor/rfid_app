@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:background="#00ffffff" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10.0dp" android:text="@string/ant_power" />
+            <Spinner android:gravity="center_horizontal" android:id="@id/powerGet" android:layout_weight="1.0" style="@style/SpinnerStyle" />
+        </LinearLayout>
+        <LinearLayout android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:id="@id/getPower" android:text="@string/get_power" style="@style/TextViewStyle" />
+            <Button android:id="@id/setPower" android:text="@string/set_power" style="@style/TextViewStyle" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10.0dp" android:text="@string/ant_read_power" />
+            <Spinner android:gravity="center_horizontal" android:id="@id/powerReadGet" android:layout_weight="1.0" style="@style/SpinnerStyle" />
+        </LinearLayout>
+        <LinearLayout android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:id="@id/getReadPower" android:text="@string/get_power" style="@style/TextViewStyle" />
+            <Button android:id="@id/setReadPower" android:text="@string/set_power" style="@style/TextViewStyle" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10.0dp" android:text="@string/ant_write_power" />
+            <Spinner android:gravity="center_horizontal" android:id="@id/powerWriteGet" android:layout_weight="1.0" style="@style/SpinnerStyle" />
+        </LinearLayout>
+        <LinearLayout android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:id="@id/getWritePower" android:text="@string/get_power" style="@style/TextViewStyle" />
+            <Button android:id="@id/setWritePower" android:text="@string/set_power" style="@style/TextViewStyle" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10.0dp" android:text="@string/regional_frequency" />
+            <Spinner android:entries="@array/frequency" android:id="@id/area_frequency" style="@style/SpinnerStyle" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:id="@id/get_area_frequency" android:text="@string/get_area_frequency" style="@style/TextViewStyle" />
+            <Button android:id="@id/set_area_frequency" android:text="@string/set_area_frequency" style="@style/TextViewStyle" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/frq_param" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="@string/work_freq" android:layout_marginStart="10.0dp" />
+            <EditText android:enabled="false" android:id="@id/showNeedList" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <Button android:id="@id/get_frq_rang" android:text="@string/get_frq_range" style="@style/BtnStyle" />
+            <Button android:id="@id/set_frq_rang" android:text="@string/set_frq_range" style="@style/BtnStyle" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/temp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="@string/temp" android:layout_marginStart="10.0dp" />
+            <EditText android:enabled="false" android:id="@id/showTemp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <Button android:id="@id/get_temp" android:text="@string/get_temp" style="@style/BtnStyle" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/fastid" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10.0dp" android:text="@string/fastid" />
+                <Spinner android:entries="@array/enable_disable" android:id="@id/sp_fastid" style="@style/SpinnerStyle" />
+            </LinearLayout>
+            <Button android:id="@id/get_fastid" android:visibility="gone" android:text="@string/get_fastid" style="@style/BtnStyle" />
+            <Button android:id="@id/set_fastid" android:text="@string/set_fastid" style="@style/BtnStyle" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/tid_filter" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10.0dp" android:text="@string/tid_filter" />
+                <Spinner android:entries="@array/enable_disable" android:id="@id/sp_tid_filter" style="@style/SpinnerStyle" />
+            </LinearLayout>
+            <Button android:id="@id/set_tid_filter" android:text="@string/set_tid" style="@style/BtnStyle" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:id="@id/protocolType" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10.0dp" android:text="@string/protocol_type" />
+            <Spinner android:gravity="center_horizontal" android:id="@id/protocol" android:layout_weight="1.0" style="@style/SpinnerStyle" />
+        </LinearLayout>
+        <LinearLayout android:id="@id/protocol_set_get" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:id="@id/getProtocol" android:text="@string/get_protocol_type" style="@style/TextViewStyle" />
+            <Button android:id="@id/setProtocol" android:text="@string/set_protocol_type" style="@style/TextViewStyle" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="@string/stop_time" android:layout_marginStart="10.0dp" />
+            <EditText android:enabled="true" android:id="@id/stop_time" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" />
+            <Button android:id="@id/start_stop_time" android:text="@string/Enable_automatic_card_reading" style="@style/BtnStyle" />
+            <Button android:id="@id/close_stop_time" android:text="@string/Disenable_automatic_card_reading" style="@style/BtnStyle" />
+        </LinearLayout>
+        <include android:id="@id/um7ExtraFun" android:layout_height="488.0dp" layout="@layout/um7_added_fun_layout" />
+        <include android:id="@id/ct_params" android:visibility="gone" layout="@layout/tag_ct_mode_params" />
+        <CheckBox android:id="@id/soundSwitch" android:layout_marginTop="10.0dp" android:text="@string/sound_switch" style="@style/SpinnerStyle" />
+        <CheckBox android:id="@id/ASCIIorHex" android:layout_marginTop="10.0dp" android:text="@string/ASCII_show" style="@style/SpinnerStyle" />
+        <CheckBox android:id="@id/restricted_reading" android:visibility="gone" android:layout_marginTop="10.0dp" android:text="@string/restricted_reading" style="@style/SpinnerStyle" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/vertical_line" />
+    <TextView android:id="@id/sn" android:layout_weight="0.1" style="@style/TextViewStyle" />
+    <include layout="@layout/vertical_line" />
+    <TextView android:id="@id/epc" android:layout_weight="0.7" android:textIsSelectable="true" style="@style/TextViewStyle" />
+    <include android:id="@id/epc_tid_divd_Line" android:visibility="invisible" layout="@layout/vertical_line" />
+    <TextView android:id="@id/tid" android:visibility="gone" android:layout_weight="0.7" style="@style/TextViewStyle" />
+    <include android:id="@id/epc_usr_divd_Line" android:visibility="invisible" layout="@layout/vertical_line" />
+    <TextView android:id="@id/usr" android:visibility="gone" android:layout_weight="0.7" style="@style/TextViewStyle" />
+    <include android:id="@id/epc_rfu_divd_Line" android:visibility="invisible" layout="@layout/vertical_line" />
+    <TextView android:id="@id/rfu" android:visibility="gone" android:layout_weight="0.7" style="@style/TextViewStyle" />
+    <include layout="@layout/vertical_line" />
+    <TextView android:id="@id/rssi" android:visibility="gone" android:layout_weight="0.1" style="@style/TextViewStyle" />
+    <include layout="@layout/vertical_line" />
+    <TextView android:id="@id/gtin" android:visibility="visible" android:layout_weight="0.7" style="@style/TextViewStyle" />
+    <include layout="@layout/vertical_line" />
+    <TextView android:id="@id/count" android:layout_weight="0.2" style="@style/TextViewStyle" />
+    <include layout="@layout/vertical_line" />
+</LinearLayout>

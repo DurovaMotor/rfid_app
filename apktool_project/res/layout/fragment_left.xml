@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:id="@id/read_RFID" android:layout_height="40.0dp" android:text="@string/read_rfid" style="@style/TextViewStyle" />
+        <include layout="@layout/vertical_line" />
+        <TextView android:id="@id/temp" android:visibility="gone" android:layout_height="40.0dp" android:text="温度" style="@style/TextViewStyle" />
+        <include layout="@layout/vertical_line" />
+        <TextView android:id="@id/clear_Data" android:layout_height="40.0dp" android:text="@string/clear_data" style="@style/TextViewStyle" />
+        <include layout="@layout/vertical_line" />
+        <TextView android:id="@id/export" android:visibility="gone" android:layout_height="match_parent" android:text="@string/export" style="@style/TextViewStyle" />
+    </LinearLayout>
+    <include layout="@layout/horizontal_line" />
+    <include layout="@layout/headview_layout" />
+    <include layout="@layout/horizontal_line" />
+    <ListView android:id="@id/specific_Msg" android:layout_width="match_parent" android:layout_height="0.0dp" android:transcriptMode="alwaysScroll" android:divider="@color/colorPrimaryDark" android:dividerHeight="1.0dp" android:layout_weight="1.0" />
+    <LinearLayout android:id="@id/invDataSet" android:padding="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:text="@string/inventory_data_back" android:layout_weight="0.4" style="@style/TextViewStyle" />
+        <Spinner android:entries="@array/readTagType" android:id="@id/invModSet" android:layout_weight="0.6" style="@style/TextViewStyle" />
+    </LinearLayout>
+    <LinearLayout android:padding="10.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <EditText android:id="@id/et_power" android:layout_weight="0.5" style="@style/TextViewStyle" />
+        <Button android:id="@id/btn_power" android:text="下发电量" android:layout_weight="0.5" style="@style/TextViewStyle" />
+    </LinearLayout>
+</LinearLayout>

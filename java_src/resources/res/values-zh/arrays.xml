@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="RM01_invMode">
+        <item>智能模式</item>
+        <item>快速模式</item>
+        <item>自定义模式</item>
+    </array>
+    <array name="adress">
+        <item>端口号</item>
+        <item>ip地址</item>
+    </array>
+    <array name="baud">
+        <item>115200</item>
+        <item>921600</item>
+    </array>
+    <array name="e710_invMode">
+        <item>普通模式</item>
+        <item>新快速模式</item>
+        <item>智能模式</item>
+        <item>快速模式</item>
+    </array>
+    <array name="enable_disable">
+        <item>禁用</item>
+        <item>启用</item>
+    </array>
+    <array name="frequency">
+        <item>中国(840－845MHz)</item>
+        <item>中国(920－925MHz)</item>
+        <item>欧洲(865－868MHz)</item>
+        <item>美国(902－928MHz)</item>
+    </array>
+    <array name="frequency_7100">
+        <item>中国(920－925MHz)</item>
+        <item>欧洲(865－868MHz)</item>
+        <item>美国(902－928MHz)</item>
+    </array>
+    <array name="frequency_only_cn2_usa">
+        <item>中国(920－925MHz)</item>
+        <item>美国(902－928MHz)</item>
+        <item>UM2频率</item>
+    </array>
+    <array name="gb_area">
+        <item>标签信息区</item>
+        <item>编码区</item>
+        <item>安全区</item>
+        <item>用户区</item>
+    </array>
+    <array name="gb_lock_action">
+        <item>可读可写</item>
+        <item>可读不可写</item>
+        <item>不可读可写</item>
+        <item>不可读不可写</item>
+    </array>
+    <array name="gb_lock_object">
+        <item>存储区属性</item>
+        <item>安全模式</item>
+    </array>
+    <array name="gb_safe_mode">
+        <item>不需认证</item>
+        <item>需要认证，不需安全通信</item>
+        <item>需要认证，需要安全通信</item>
+    </array>
+    <array name="gb_select_area">
+        <item>编码区</item>
+    </array>
+    <array name="gx_6b">
+        <item>TID</item>
+        <item>USR</item>
+    </array>
+    <array name="idataCustomMode">
+        <item>快速模式</item>
+        <item>多标签模式</item>
+        <item>密集模式</item>
+        <item>自定义模式</item>
+    </array>
+    <array name="invMode">
+        <item>多标签模式</item>
+        <item>快速读取模式</item>
+        <item>超低功耗模式</item>
+        <item>测试模式</item>
+        <item>自适应省电模式</item>
+    </array>
+    <array name="invMode_gx">
+        <item>单标签模式</item>
+        <item>多标签模式</item>
+    </array>
+    <array name="invMode_only_fast_auto">
+        <item>快速读取模式</item>
+        <item>自适应省电模式</item>
+    </array>
+    <array name="protocol_type">
+        <item>国际标准协议</item>
+        <item>国标协议</item>
+    </array>
+    <array name="protocol_type_gx">
+        <item>国际标准协议6C</item>
+        <item>国际标准协议6B</item>
+        <item>国军标协议</item>
+    </array>
+    <array name="r2000_invMode">
+        <item>普通模式</item>
+        <item>智能模式</item>
+    </array>
+    <array name="readTagType">
+        <item>EPC</item>
+        <item>TID</item>
+        <item>EPC+TID</item>
+        <item>EPC+USR</item>
+        <item>EPC+TID+USR</item>
+        <item>EPC+TID+RFU</item>
+        <item>EPC+RFU</item>
+    </array>
+    <array name="readTagType_7100">
+        <item>EPC</item>
+        <item>TID</item>
+        <item>EPC+TID</item>
+        <item>EPC+USR</item>
+    </array>
+    <array name="readTagType_gx_6b">
+        <item>TID</item>
+        <item>USR</item>
+        <item>USR+TID</item>
+    </array>
+    <array name="readTagType_gx_gjb">
+        <item>编码区</item>
+        <item>编码区+信息区</item>
+    </array>
+    <array name="rw_filter">
+        <item>RFU</item>
+        <item>EPC</item>
+        <item>TID</item>
+        <item>USR</item>
+    </array>
+    <array name="sesionMode">
+        <item>S0</item>
+        <item>S1</item>
+        <item>S2</item>
+        <item>S3</item>
+    </array>
+    <array name="tag_filter">
+        <item>EPC</item>
+        <item>TID</item>
+        <item>USR</item>
+    </array>
+    <array name="targetMode">
+        <item>A</item>
+        <item>B</item>
+        <item>A-&gt;B</item>
+        <item>B-&gt;A</item>
+    </array>
+    <array name="title">
+        <item>常用设置</item>
+        <item>读写标签</item>
+        <item>锁定标签</item>
+        <item>销毁标签</item>
+        <item>关于与帮助</item>
+    </array>
+    <array name="title_test">
+        <item>常用设置</item>
+        <item>读写标签</item>
+        <item>锁定标签</item>
+        <item>销毁标签</item>
+        <item>关于与帮助</item>
+        <item>测试</item>
+    </array>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/sleep_time_layout" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="@string/inv_freq" android:layout_marginStart="10.0dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <EditText android:id="@id/inventory_time" android:hint="@string/inventory_time" android:maxLength="4" android:inputType="number" style="@style/TextViewStyle" />
+            <EditText android:id="@id/sleep_time" android:hint="@string/sleep_time" android:maxLength="4" android:inputType="number" style="@style/TextViewStyle" />
+        </LinearLayout>
+        <CheckBox android:id="@id/poweroff_save" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/poweroff_save" android:layout_marginStart="3.0dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:id="@id/get_inventory_time" android:text="@string/get_inventory_time" style="@style/TextViewStyle" />
+            <Button android:id="@id/set_inventory_time" android:text="@string/set_inventory_time" style="@style/TextViewStyle" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10.0dp" android:text="@string/inv_mode" />
+        <Spinner android:entries="@array/invMode" android:id="@id/invMode" style="@style/SpinnerStyle" />
+    </LinearLayout>
+    <CheckBox android:id="@id/save_inv_mode" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/save_inv_mode" android:layout_marginStart="3.0dp" />
+    <Button android:id="@id/get_inv_mode" android:text="@string/get_inv_mode" style="@style/BtnStyle" />
+    <Button android:id="@id/set_inv_mode" android:text="@string/set_inv_mode" style="@style/BtnStyle" />
+    <LinearLayout android:orientation="vertical" android:id="@id/idata_group_read_mode_layout" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:id="@id/idata_group_read_mode_title" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10.0dp" android:text="@string/group_read_mode" />
+            <Spinner android:entries="@array/idataCustomMode" android:id="@id/idata_group_read_mode" android:layout_weight="1.0" style="@style/SpinnerStyle" />
+        </LinearLayout>
+        <Button android:id="@id/get_idata_group_read_mode" android:text="@string/get_group_read_mode" style="@style/BtnStyle" />
+        <Button android:id="@id/set_idata_group_read_mode" android:text="@string/set_group_read_mode" style="@style/BtnStyle" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/session_fun_layout" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:id="@id/session_setting_title" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10.0dp" android:text="@string/session_mode" />
+            <Spinner android:entries="@array/sesionMode" android:id="@id/sesionMode" android:layout_weight="1.0" style="@style/SpinnerStyle" />
+        </LinearLayout>
+        <Button android:id="@id/get_session_mode" android:text="@string/get_session_mode" style="@style/BtnStyle" />
+        <Button android:id="@id/set_session_mode" android:text="@string/set_session_mode" style="@style/BtnStyle" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/target_layout" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:id="@id/target_title" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10.0dp" android:text="@string/target" />
+            <Spinner android:entries="@array/targetMode" android:id="@id/target" android:layout_weight="1.0" style="@style/SpinnerStyle" />
+        </LinearLayout>
+        <Button android:id="@id/get_target_mode" android:text="@string/get_target" style="@style/BtnStyle" />
+        <Button android:id="@id/set_target_mode" android:text="@string/set_target" style="@style/BtnStyle" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/decode_layout" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:id="@id/decode_title" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10.0dp" android:text="@string/decode" />
+            <Spinner android:entries="@array/gen2_decode" android:id="@id/decode" android:layout_weight="1.0" style="@style/SpinnerStyle" />
+        </LinearLayout>
+        <Button android:id="@id/get_decode_mode" android:text="@string/get_decode" style="@style/BtnStyle" />
+        <Button android:id="@id/set_decode_mode" android:text="@string/set_decode" style="@style/BtnStyle" />
+    </LinearLayout>
+</LinearLayout>

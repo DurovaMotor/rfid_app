@@ -1,0 +1,70 @@
+plugins {
+    id "base"
+}
+
+def apktoolJar = file("tools/apktool_3.0.1.jar")
+def apktoolProjectDir = file("apktool_project")
+def rebuiltApk = layout.buildDirectory.file("outputs/apk/UHFDemo_rebuilt_unsigned.apk")
+
+def javaExecutable() {
+    def configuredJavaHome = System.getenv("JAVA_HOME")
+    if (configuredJavaHome != null && !configuredJavaHome.isBlank()) {
+        return new File(configuredJavaHome, "bin/java.exe").absolutePath
+    }
+    return "java"
+}
+
+tasks.register("apktoolBuild", Exec) {
+    group = "build"
+    description = "Rebuild the unsigned APK from the Apktool smali/resource/native project."
+
+    inputs.dir(apktoolProjectDir)
+    inputs.file(apktoolJar)
+    outputs.file(rebuiltApk)
+
+    doFirst {
+        rebuiltApk.get().asFile.parentFile.mkdirs()
+        if (!apktoolJar.exists()) {
+            throw new GradleException("Missing ${apktoolJar}; cannot run Apktool build.")
+        }
+        if (!apktoolProjectDir.exists()) {
+            throw new GradleException("Missing ${apktoolProjectDir}; decompile the APK first.")
+        }
+    }
+
+    executable = javaExecutable()
+    args "-jar", apktoolJar.absolutePath,
+            "b", apktoolProjectDir.absolutePath,
+            "-o", rebuiltApk.get().asFile.absolutePath
+}
+
+tasks.register("assembleDebug") {
+    group = "build"
+    description = "Android Studio compatibility entrypoint; delegates to apktoolBuild."
+    dependsOn "apktoolBuild"
+}
+
+tasks.register("reverseIndex", Exec) {
+    group = "verification"
+    description = "Generate reverse-engineering indexes under docs/generated."
+
+    inputs.dir(file("java_src"))
+    inputs.dir(file("apktool_project"))
+    inputs.file(file("work/re_tools/reverse_index.py"))
+    outputs.dir(file("docs/generated"))
+
+    executable = "python"
+    args file("work/re_tools/reverse_index.py").absolutePath
+}
+
+tasks.register("printProjectLayout") {
+    group = "help"
+    description = "Print the main reverse-engineering project paths."
+    doLast {
+        println "Apktool rebuild project: ${apktoolProjectDir.absolutePath}"
+        println "JADX Java reading source: ${file("java_src").absolutePath}"
+        println "Original APK: ${file("original_rfid_app.apk").absolutePath}"
+        println "Rebuilt APK output: ${rebuiltApk.get().asFile.absolutePath}"
+        println "Generated reverse indexes: ${file("docs/generated").absolutePath}"
+    }
+}

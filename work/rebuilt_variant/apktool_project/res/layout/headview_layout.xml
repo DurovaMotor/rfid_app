@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/horizontal_line" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include layout="@layout/vertical_line" />
+        <TextView android:id="@id/tagNumbers" android:text="@string/tag_number" android:layout_weight="0.3" style="@style/TextViewStyle" />
+        <include layout="@layout/vertical_line" />
+        <TextView android:id="@id/readNumbers" android:visibility="visible" android:text="@string/read_number" android:layout_weight="0.4" style="@style/TextViewStyle" />
+        <include layout="@layout/vertical_line" />
+        <TextView android:id="@id/useTimes" android:text="@string/user_time" android:layout_weight="0.3" style="@style/TextViewStyle" />
+        <include layout="@layout/vertical_line" />
+    </LinearLayout>
+    <include layout="@layout/horizontal_line" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include layout="@layout/vertical_line" />
+        <TextView android:text="@string/sn_code" android:layout_weight="0.1" style="@style/TextViewStyle" />
+        <include layout="@layout/vertical_line" />
+        <TextView android:id="@id/epcShow" android:text="@string/epc_code" android:layout_weight="0.7" style="@style/TextViewStyle" />
+        <include android:id="@id/epc_tid_show_divd_Line" android:visibility="invisible" layout="@layout/vertical_line" />
+        <TextView android:id="@id/tidShow" android:visibility="gone" android:text="@string/tid_code" android:layout_weight="0.7" style="@style/TextViewStyle" />
+        <include android:id="@id/epc_usr_show_divd_Line" android:visibility="invisible" layout="@layout/vertical_line" />
+        <TextView android:id="@id/usrShow" android:visibility="gone" android:text="@string/usr_code" android:layout_weight="0.7" style="@style/TextViewStyle" />
+        <include android:id="@id/epc_rfu_show_divd_Line" android:visibility="invisible" layout="@layout/vertical_line" />
+        <TextView android:id="@id/rfuShow" android:visibility="gone" android:text="@string/rfu_code" android:layout_weight="0.7" style="@style/TextViewStyle" />
+        <include layout="@layout/vertical_line" />
+        <TextView android:visibility="visible" android:text="@string/rssi_code" android:layout_weight="0.1" style="@style/TextViewStyle" />
+        <include layout="@layout/vertical_line" />
+        <TextView android:visibility="gone" android:text="@string/gtin" android:layout_weight="0.7" style="@style/TextViewStyle" />
+        <include layout="@layout/vertical_line" />
+        <TextView android:text="@string/read_numbers" android:layout_weight="0.2" style="@style/TextViewStyle" />
+        <include layout="@layout/vertical_line" />
+    </LinearLayout>
+</LinearLayout>

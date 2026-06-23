@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <Button
+                android:id="@+id/read_RFID"
+                android:layout_height="40dp"
+                android:text="@string/read"
+                style="@style/TextViewStyle"/>
+            <Button
+                android:id="@+id/clear_Data"
+                android:layout_height="40dp"
+                android:text="@string/clear_data"
+                style="@style/TextViewStyle"/>
+        </LinearLayout>
+        <include layout="@layout/horizontal_line"/>
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <include layout="@layout/vertical_line"/>
+            <TextView
+                android:gravity="center"
+                android:id="@+id/epcShow"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/epc_code"
+                android:layout_weight="1"/>
+            <include layout="@layout/vertical_line"/>
+        </LinearLayout>
+        <include layout="@layout/horizontal_line"/>
+        <com.uhf.util.MyListView
+            android:id="@+id/specific_Msg"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:transcriptMode="alwaysScroll"
+            android:divider="@color/colorPrimaryDark"
+            android:dividerHeight="1dp"
+            android:layout_weight="1"/>
+    </LinearLayout>
+</LinearLayout>

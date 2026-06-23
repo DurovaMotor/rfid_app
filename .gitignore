@@ -1,0 +1,16 @@
+.gradle/
+.idea/
+build/
+*.iml
+local.properties
+
+# Rebuilt/signing outputs
+*.idsig
+*.apks
+
+# Exclude keystore files
+*.keystore
+*.jks
+*.p12
+
+# Keep the original APK and decompiled project in this repository intentionally.
